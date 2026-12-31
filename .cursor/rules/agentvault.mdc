@@ -1,0 +1,61 @@
+---
+description: AgentVault Neo-Brutalist portal, AI Agent Pack and audit CLI rules
+globs:
+  - "src/**/*.{ts,tsx,css}"
+  - "packages/audit-cli/**/*.ts"
+  - "tokens/**/*.json"
+  - "db/**/*.sql"
+  - ".claude/**/*"
+  - "scripts/**/*"
+  - "*.{md,json,mjs,ts}"
+alwaysApply: true
+---
+
+# AgentVault Cursor Rules
+
+`AGENTS.md` is the full operating manual and `SPEC.md` is the locked product contract. Never edit, reformat or regenerate `SPEC.md`. If code conflicts with the spec, change the code.
+
+## Stack and demo boundary
+
+- Next.js App Router, React, TypeScript strict, Tailwind CSS v4 (`@theme inline` in `src/styles/tokens.css`), Lucide React, Recharts. Node 20+.
+- Seeded demo: workspace "Northbeam AI Studio"; clients Kestrel Health, Harbor Freight Systems, Solis Commerce; user Maya Okafor (Owner); "current month" is December 2026 from fixed Jul–Dec 2026 seed data.
+- Everything is client-side simulation: no backend, no `fetch`, no API keys, no network requests, no external fonts or images. Label simulated behavior in UI copy and annotate code with `// Mock adapter: no network request is made.`
+
+## Colors and visual language
+
+- Declare colors only in `src/styles/tokens.css`; mirror tokens in `@theme inline`, `tokens/design_tokens.json` and `AGENTS.md` §3. Never write hex, `rgb()/rgba()`, `hsl()/hsla()`, inline style color literals or default Tailwind palette utilities in `src/**` outside `tokens.css`.
+- Use token utilities rather than raw CSS variables in components: `bg-bg`, `bg-surface`, `bg-muted`, `bg-inverse`, `text-fg`, `text-sub`, `text-soft`, `text-disabled`, `border-ink`, `border-ink-subtle`, `bg-accent`, `text-accent-ink`, `bg-cyan`, `bg-coral`, `bg-emerald`, `bg-amber`, `bg-scrim`, `bg-white-0`, `shadow-brutal-sm/md/lg`, `font-display`, `font-body`, `font-mono`.
+- Accent fills (lime, cyan, coral, emerald, amber) always carry `text-accent-ink` or `text-ink`, never white text. On `bg-inverse`, use `text-bg`. Never put accent-colored small text on the light canvas.
+- Banned: gradients as decoration, glassmorphism, `backdrop-filter`, blur/glow shadows, rounded corners (`rounded-*` other than none), translucent overlays, deprecated Tailwind v3 utilities (`flex-shrink-0`, `flex-grow`, `overflow-ellipsis`, `decoration-slice`, `*-opacity-*`, standalone `transform`/`filter`).
+- Press physics: interactive buttons/links get `shadow-brutal-sm` or `md` plus `active:translate-x-[3px] active:translate-y-[3px] active:shadow-none`.
+
+## Architecture
+
+- Routes in `src/app` stay thin and compose feature components from `src/components/features/<route>/`. Reusable primitives live in `src/components/ui/` and are imported by file (`@/components/ui/Button`, `@/components/ui/DataTable`, `@/components/ui/Checkbox`, …) — there is no barrel `index.ts`; charts in `src/components/charts/`; layout in `src/components/layout/`. `AppShell` provides the collapsible `Sidebar`, `Topbar`, `MobileNav`, Ctrl+K `CommandPalette` and `ClientOrgSwitcher` (`/projects?client=<id>`).
+- Aggregates come from `src/data/selectors.ts` over fixed seed data in focused `src/data/` modules (`projects.ts`, `billing.ts`, `approvals.ts`, `library.ts`, `operations.ts`) aggregated by `src/data/mock-data.ts` and exposed through `src/data/seed.ts` (`createSeedWorkspace()`). Do not duplicate arithmetic in screens.
+- All mutations go through `AppStateProvider` actions (validate, immutable update, append an `AuditEvent` via `makeAuditEvent()` / `withAudit()`, persist). Read/write storage only via `src/lib/safe-storage.ts`; keys `agentvault:v1:appearance` and `agentvault:v1:workspace`. Seed renders first, hydrate in `useEffect`, persist only after hydration. Adding a persisted slice means updating `WorkspaceState`, `createSeedWorkspace()` and the `arrayKeys` list in `isWorkspaceState()`.
+- Never persist raw API keys, passwords or magic-link emails; keep transient secrets in component state and store `prefix`, `last4`, `masked` only.
+- IDs: `createId()` / `crypto.randomUUID()` helpers. Never `Math.random()` for secrets. No `Date.now()` in seed data. Currency via `Intl.NumberFormat` helpers; dates deterministically from ISO strings.
+- Interactivity is `"use client"`; static shells may be Server Components. No `dangerouslySetInnerHTML`, `eval`, `new Function`, `javascript:` links, dead `href="#"`, placeholder markers or empty handlers anywhere. Icons-only controls use `IconButton` (`label` required) or `aria-label`; icons are `aria-hidden="true"`.
+
+## Quality gates
+
+Run before finishing every task (PowerShell: use `npm.cmd` / `npx.cmd` if `npm.ps1` is blocked):
+
+```text
+npm run typecheck
+npm run lint
+npm run test
+npm run audit      # zero critical findings
+npm run build
+```
+
+- Cross-platform scripts only: Node APIs (`node:fs`, `node:path`, `node:crypto`) and npm scripts without bashisms. No `rm -rf`, `cp -r`, `/tmp/`, shell globs or `export VAR=1` in scripts/docs/CI.
+- Accessibility: semantic landmarks, one `h1` per page, labelled inputs with linked errors, `aria-current="page"` nav, focus-visible rings, icon-only controls labeled (`aria-label` or `IconButton label`), dialogs with `role="dialog" aria-modal="true"` + focus trap/restore, toasts in a polite live region, sortable tables with `aria-sort`, tabs with roving focus, charts with text alternatives.
+- Responsive at 390 / 768 / 1024 / 1440px with no horizontal page scroll; tables scroll inside bordered wrappers.
+- Security: no secrets, no `.env` files, no XSS sinks, CSV formula-prefix neutralization, safe clipboard handling, RLS on every Supabase table (`db/supabase-schema.sql` is reference DDL; the demo app must not import a Supabase client).
+- After changes verify `SPEC.md` is untouched: expected SHA-256 `FBE72089E43B7BD2EA801E03DB26801F6BB92430CC1D55195CC4EF54AA160CCC`.
+
+## Agent Pack
+
+`.claude/` contains settings, commands (`review`, `new-module`), rules (`code-style`, `design-tokens`, `testing`), skills (`brutalist-page`, `audit-ui`, `add-supabase-table`) and the `security-auditor` subagent. They elaborate `AGENTS.md` and must never contradict `SPEC.md` or `AGENTS.md`.

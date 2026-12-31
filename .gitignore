@@ -1,0 +1,15 @@
+node_modules/
+.next/
+out/
+dist/
+packages/audit-cli/dist/
+packages/audit-cli/dist-test/
+reports/
+next-env.d.ts
+*.tsbuildinfo
+.env
+.env.*
+!.env.example
+npm-debug.log*
+.DS_Store
+Thumbs.db

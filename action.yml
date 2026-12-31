@@ -1,0 +1,45 @@
+name: AgentVault Audit
+description: Static checks for React and Tailwind projects. Colors, accessibility, secrets and dead links. No API keys.
+author: Abul Fazal Humaidi
+branding:
+  icon: shield
+  color: green
+
+inputs:
+  target:
+    description: Directory to audit, relative to the workspace
+    default: .
+  rules:
+    description: Comma-separated rule codes to run (for example AV004,AV005). Empty runs all six.
+    default: ""
+  tokens:
+    description: Path to your design token CSS file, relative to the workspace
+    default: ""
+  strict:
+    description: Set to "true" to fail on warnings as well as critical findings
+    default: "false"
+
+runs:
+  using: composite
+  steps:
+    - name: Build the audit CLI
+      shell: bash
+      working-directory: ${{ github.action_path }}/packages/audit-cli
+      run: |
+        npm install --no-save --no-package-lock --no-audit --no-fund --ignore-scripts typescript@6.0.3 @types/node@26.6.12
+        node node_modules/typescript/bin/tsc -p tsconfig.json
+
+    - name: Audit
+      shell: bash
+      env:
+        AV_CLI: ${{ github.action_path }}/packages/audit-cli/dist/cli.js
+        AV_TARGET: ${{ inputs.target }}
+        AV_RULES: ${{ inputs.rules }}
+        AV_TOKENS: ${{ inputs.tokens }}
+        AV_STRICT: ${{ inputs.strict }}
+      run: |
+        args=(--target "$AV_TARGET" --format github)
+        if [ -n "$AV_RULES" ]; then args+=(--rules "$AV_RULES"); fi
+        if [ -n "$AV_TOKENS" ]; then args+=(--tokens "$AV_TOKENS"); fi
+        if [ "$AV_STRICT" = "true" ]; then args+=(--strict); fi
+        node "$AV_CLI" "${args[@]}"

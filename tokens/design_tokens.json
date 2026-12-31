@@ -1,0 +1,90 @@
+{
+  "$description": "AgentVault design tokens — W3C Design Tokens Community Group format. Mirrors src/styles/tokens.css. Light and dark palettes are separate mode groups for Figma Variables import. Generated shadow offsets are hard (blur 0, spread 0).",
+  "color": {
+    "light": {
+      "bg": { "$type": "color", "$value": "#FFFDF5", "$description": "Warm paper canvas behind the grid." },
+      "surface": { "$type": "color", "$value": "#FFFFFF", "$description": "Cards, tables, modals, drawers." },
+      "muted": { "$type": "color", "$value": "#F4F1E6", "$description": "Table headers, wells, muted cards." },
+      "inverse": { "$type": "color", "$value": "#0B0B0F", "$description": "Inverted panels; pair with text-bg." },
+      "ink": { "$type": "color", "$value": "#0B0B0F", "$description": "fg strong-950, borders, hard shadows, headings." },
+      "text": { "$type": "color", "$value": "#2B2B33", "$description": "text sub-700; body copy." },
+      "soft": { "$type": "color", "$value": "#57575F", "$description": "soft-500; secondary copy and metadata." },
+      "disabled": { "$type": "color", "$value": "#8C8C96", "$description": "disabled-400; disabled controls only." },
+      "white": { "$type": "color", "$value": "#FFFFFF", "$description": "white-0; print sheet background." },
+      "inkSubtle": { "$type": "color", "$value": "#0B0B0F2E", "$description": "CSS color-mix of ink at 18% — grid lines and dividers only." },
+      "accent": { "$type": "color", "$value": "#D4F542", "$description": "Acid lime primary highlight fill; always carries ink text." },
+      "accentInk": { "$type": "color", "$value": "#0B0B0F", "$description": "Text and icons on accent fills." },
+      "cyan": { "$type": "color", "$value": "#35D6F2", "$description": "Electric cyan secondary accent / info." },
+      "coral": { "$type": "color", "$value": "#FF5A5F", "$description": "Signal coral — destructive, overdue, danger." },
+      "emerald": { "$type": "color", "$value": "#22C55E", "$description": "Emerald success — paid, approved, healthy." },
+      "amber": { "$type": "color", "$value": "#FFB81C", "$description": "Amber warning — pending, stale." },
+      "scrim": { "$type": "color", "$value": "#0B0B0FB8", "$description": "Solid ink scrim at 72% for modal and drawer overlays; no blur." }
+    },
+    "dark": {
+      "bg": { "$type": "color", "$value": "#0F1014", "$description": "Near-black blueprint canvas." },
+      "surface": { "$type": "color", "$value": "#17191F", "$description": "Elevated dark surfaces." },
+      "muted": { "$type": "color", "$value": "#20232B", "$description": "Dark table headers, wells, muted cards." },
+      "inverse": { "$type": "color", "$value": "#F7F5EA", "$description": "Inverted light panel; pair with text-bg." },
+      "ink": { "$type": "color", "$value": "#F7F5EA", "$description": "fg strong-950 in dark mode; borders and hard shadows." },
+      "text": { "$type": "color", "$value": "#D6D4CA", "$description": "Body copy in dark mode." },
+      "soft": { "$type": "color", "$value": "#A3A199", "$description": "Secondary copy and metadata in dark mode." },
+      "disabled": { "$type": "color", "$value": "#6E6D67", "$description": "Disabled controls only." },
+      "white": { "$type": "color", "$value": "#F7F5EA", "$description": "white-0 dark-mode value; print sheets nest data-theme=light." },
+      "inkSubtle": { "$type": "color", "$value": "#F7F5EA38", "$description": "CSS color-mix of ink at 22% — blueprint grid and dividers." },
+      "accent": { "$type": "color", "$value": "#D4F542", "$description": "Acid lime primary highlight (default accent)." },
+      "accentInk": { "$type": "color", "$value": "#0B0B0F", "$description": "Ink text and icons on accent fills in both themes." },
+      "cyan": { "$type": "color", "$value": "#3BDFF5", "$description": "Electric cyan secondary accent / info." },
+      "coral": { "$type": "color", "$value": "#FF6B70", "$description": "Signal coral — destructive, overdue, danger." },
+      "emerald": { "$type": "color", "$value": "#3DDC84", "$description": "Emerald success — paid, approved, healthy." },
+      "amber": { "$type": "color", "$value": "#FFC24B", "$description": "Amber warning — pending, stale." },
+      "scrim": { "$type": "color", "$value": "#0B0B0FB8", "$description": "Solid ink scrim at 72% for overlays." }
+    }
+  },
+  "accentChoices": {
+    "lime": { "$type": "color", "$value": "{color.light.accent}", "$description": "Default acid-lime highlight (data-accent=lime)." },
+    "cyan": { "$type": "color", "$value": "{color.light.cyan}", "$description": "Optional workspace accent (data-accent=cyan)." },
+    "amber": { "$type": "color", "$value": "{color.light.amber}", "$description": "Optional workspace accent (data-accent=amber)." }
+  },
+  "shadow": {
+    "light": {
+      "sm": { "$type": "shadow", "$value": { "color": "#0B0B0F", "offsetX": "3px", "offsetY": "3px", "blur": "0px", "spread": "0px" }, "$description": "Hard offset shadow for compact controls." },
+      "md": { "$type": "shadow", "$value": { "color": "#0B0B0F", "offsetX": "5px", "offsetY": "5px", "blur": "0px", "spread": "0px" }, "$description": "Standard card and button shadow." },
+      "lg": { "$type": "shadow", "$value": { "color": "#0B0B0F", "offsetX": "8px", "offsetY": "8px", "blur": "0px", "spread": "0px" }, "$description": "Modals, drawers and hero panels." }
+    },
+    "dark": {
+      "sm": { "$type": "shadow", "$value": { "color": "#F7F5EA", "offsetX": "3px", "offsetY": "3px", "blur": "0px", "spread": "0px" }, "$description": "Hard offset shadow in cream ink." },
+      "md": { "$type": "shadow", "$value": { "color": "#F7F5EA", "offsetX": "5px", "offsetY": "5px", "blur": "0px", "spread": "0px" }, "$description": "Standard dark-mode shadow." },
+      "lg": { "$type": "shadow", "$value": { "color": "#F7F5EA", "offsetX": "8px", "offsetY": "8px", "blur": "0px", "spread": "0px" }, "$description": "Overlay-level shadow in dark mode." }
+    }
+  },
+  "fontFamily": {
+    "display": {
+      "$type": "fontFamily",
+      "$value": ["Archivo Black", "Arial Black", "Segoe UI Black", "Helvetica Neue", "Arial", "sans-serif"],
+      "$description": "Bold neo-grotesk display headings; local/system stack, zero network fetch."
+    },
+    "body": {
+      "$type": "fontFamily",
+      "$value": ["Space Grotesk", "Segoe UI", "Helvetica Neue", "Arial", "sans-serif"],
+      "$description": "Body copy and controls."
+    },
+    "mono": {
+      "$type": "fontFamily",
+      "$value": ["JetBrains Mono", "Cascadia Code", "SFMono-Regular", "Consolas", "Liberation Mono", "monospace"],
+      "$description": "Metrics, IDs, timestamps, token tags and status pills."
+    }
+  },
+  "dimension": {
+    "border": { "$type": "dimension", "$value": "2px", "$description": "Default border width (--av-border)." },
+    "borderBold": { "$type": "dimension", "$value": "3px", "$description": "Emphasized border width for cards, modals, drawers (--av-border-bold)." },
+    "radius": { "$type": "dimension", "$value": "0px", "$description": "Square corners everywhere (--av-radius)." },
+    "focusRing": { "$type": "dimension", "$value": "3px", "$description": "Focus-visible outline width with 2px offset." },
+    "sidebar": { "$type": "dimension", "$value": "256px", "$description": "Desktop sidebar width." },
+    "contentMax": { "$type": "dimension", "$value": "1440px", "$description": "Maximum content width." },
+    "drawer": { "$type": "dimension", "$value": "480px", "$description": "Slide-over drawer width on desktop." },
+    "modal": { "$type": "dimension", "$value": "560px", "$description": "Modal maximum width." }
+  },
+  "number": {
+    "grid": { "$type": "number", "$value": 24, "$description": "Canvas grid tile in px (--av-grid)." }
+  }
+}
