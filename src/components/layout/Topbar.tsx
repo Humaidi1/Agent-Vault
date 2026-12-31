@@ -2,10 +2,11 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Menu, Search, Settings } from "lucide-react";
+import { Menu, Search, Settings, Star } from "lucide-react";
 import { navLabelForPath } from "@/components/layout/nav";
 import { ThemeToggle } from "@/components/layout/ThemeToggle";
 import { IconButton } from "@/components/ui/IconButton";
+import { DEMO_REPO_URL } from "@/lib/site";
 
 export interface TopbarProps {
   onOpenNav: () => void;
@@ -47,6 +48,18 @@ export function Topbar({ onOpenNav, onOpenSearch }: TopbarProps) {
           <span aria-hidden="true" className="size-2 border border-ink bg-accent-ink" />
           Demo workspace · local data
         </span>
+        {DEMO_REPO_URL ? (
+          <a
+            href={DEMO_REPO_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Star AgentVault on GitHub (opens in a new tab)"
+            className="hidden h-11 items-center gap-2 border-2 border-ink bg-accent px-2.5 font-mono text-[11px] font-bold uppercase tracking-wide text-accent-ink shadow-brutal-sm active:translate-x-[3px] active:translate-y-[3px] active:shadow-none sm:inline-flex"
+          >
+            <Star size={18} strokeWidth={2.5} aria-hidden="true" />
+            <span className="hidden xl:inline">Star</span>
+          </a>
+        ) : null}
         <ThemeToggle />
         <Link
           href="/settings"
