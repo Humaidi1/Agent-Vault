@@ -110,12 +110,12 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: Humaidi1/Agent-Vault@main
+      - uses: Humaidi1/Agent-Vault@v1.1.0
         with:
           rules: AV003,AV004,AV005,AV006
 ```
 
-Start with those four rules. `AV001` and `AV002` assume a token-based design system, so turn them on when you have one and pass your file through `tokens`. For stable builds, pin a commit SHA instead of `main`.
+Start with those four rules. `AV001` and `AV002` assume a token-based design system, so turn them on when you have one and pass your file through `tokens`. The action is also [on the GitHub Marketplace](https://github.com/marketplace/actions/agentvault-audit).
 
 ### Run it locally
 

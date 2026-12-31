@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+### Fixed
+
+- A decorative square covered part of the intro text on the login and signup pages
+
 ## 1.1.0
 
 The first release as a normal source repository. Earlier versions were zip files.

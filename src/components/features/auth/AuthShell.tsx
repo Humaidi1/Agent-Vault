@@ -26,11 +26,11 @@ export function AuthShell({ children }: { children: ReactNode }) {
       >
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute -right-10 top-24 hidden rotate-6 lg:block"
+          className="pointer-events-none absolute -right-10 top-24 hidden rotate-6 xl:block"
         >
           <div className="size-40 border-[3px] border-ink bg-accent shadow-brutal-md" />
           <div className="mt-4 ml-16 size-20 border-[3px] border-ink bg-cyan shadow-brutal-sm" />
-          <div className="mt-4 -ml-24 size-14 border-[3px] border-ink bg-coral shadow-brutal-sm" />
+          <div className="mt-4 ml-24 size-14 border-[3px] border-ink bg-coral shadow-brutal-sm" />
         </div>
         <div
           aria-hidden="true"
