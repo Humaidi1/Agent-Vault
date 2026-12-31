@@ -111,7 +111,7 @@ src/types/                                                           domain type
 reports/                                                             generated audit output (gitignored artifacts)
 scripts/                                                             run-tests.mjs
 action.yml                                                           reusable GitHub Action wrapping the audit CLI
-docs/screenshots/                                                    README images
+docs/                                                                README images, demo GIF and social preview
 ```
 
 Rules: routes stay thin (compose feature components); primitives are reusable and prop-driven; screen-only components live under `features/<route>/`; no barrel-file sprawl; no business logic inside UI primitives.
@@ -190,7 +190,7 @@ Manual browser checks every UI change: keyboard tab order and focus rings, 390px
 - Escape all rendered user input by default (React). No `dangerouslySetInnerHTML`, no HTML injection from comments or form fields.
 - CSV export: escape quotes and neutralize spreadsheet formula prefixes (`=`, `+`, `-`, `@`) at cell start for text fields; keep numeric columns numeric where safe.
 - Clipboard calls handle rejection and show an error toast with fallback.
-- External links, if any exist, use `rel="noopener noreferrer"`; prefer no external links at all. Auth screens must contain zero dead links.
+- External links, if any exist, use `rel="noopener noreferrer"`; prefer no external links at all. The one exception is the top-bar repository link from `src/lib/site.ts`, which renders only when `NEXT_PUBLIC_DEMO_REPO_URL` is set. Auth screens must contain zero dead links.
 - `.claude/settings.json` denies reads of `.env*` and destructive shell commands (deny takes precedence over allow); keep it valid JSON and conservative.
 - Supabase schema: RLS enabled on every table, `auth.uid()`-based membership helper with `security definer` and fixed `search_path`, no `using (true)` policies, separate policies per operation, client roles limited to their own workspace data.
 

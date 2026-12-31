@@ -11,9 +11,13 @@ Projects, approvals, token usage and invoices in one loud Neo-Brutalist workspac
 ![React 19](https://img.shields.io/badge/React-19-35D6F2?labelColor=0B0B0F)
 ![Tailwind CSS 4](https://img.shields.io/badge/Tailwind-4-FFB81C?labelColor=0B0B0F)
 
+### [Try the live demo](https://agent-vault-humaidi.vercel.app)
+
+No sign-up. Your changes stay in your browser.
+
 [Quick start](#quick-start) · [Screens](#screens) · [Audit CLI](#audit-cli-and-github-action) · [Agent pack](#agent-pack) · [Database](#supabase-schema)
 
-![AgentVault overview screen](docs/screenshots/overview.png)
+[![Approving an artifact, searching with the command palette and switching to dark mode](docs/demo.gif)](https://agent-vault-humaidi.vercel.app)
 
 </div>
 
@@ -176,9 +180,9 @@ SPEC.md               original product spec, kept for reference
 
 ## Contributing
 
-Bug reports, new audit rules and false-positive reports are all welcome. Start with [CONTRIBUTING.md](CONTRIBUTING.md). For vulnerabilities, see [SECURITY.md](SECURITY.md).
+Bug reports, new audit rules and false-positive reports are all welcome. Start with [CONTRIBUTING.md](CONTRIBUTING.md). For vulnerabilities, see [SECURITY.md](SECURITY.md). Changes are listed in [CHANGELOG.md](CHANGELOG.md).
 
-If AgentVault saves you time, a star helps other people find it.
+Issues labeled [`good first issue`](https://github.com/Humaidi1/Agent-Vault/labels/good%20first%20issue) are a good place to begin. If AgentVault saves you time, a star helps other people find it.
 
 ## License
 
