@@ -11,13 +11,13 @@ Projects, approvals, token usage and invoices in one loud Neo-Brutalist workspac
 ![React 19](https://img.shields.io/badge/React-19-35D6F2?labelColor=0B0B0F)
 ![Tailwind CSS 4](https://img.shields.io/badge/Tailwind-4-FFB81C?labelColor=0B0B0F)
 
-### [Try the live demo](https://agent-vault-humaidi.vercel.app)
+### [Try the live demo](https://agent-vault-flax.vercel.app)
 
 No sign-up. Your changes stay in your browser.
 
 [Quick start](#quick-start) · [Screens](#screens) · [Audit CLI](#audit-cli-and-github-action) · [Agent pack](#agent-pack) · [Database](#supabase-schema)
 
-[![Approving an artifact, searching with the command palette and switching to dark mode](docs/demo.gif)](https://agent-vault-humaidi.vercel.app)
+[![Approving an artifact, searching with the command palette and switching to dark mode](docs/demo.gif)](https://agent-vault-flax.vercel.app)
 
 </div>
 
