@@ -1,0 +1,51 @@
+{
+  "permissions": {
+    "allow": [
+      "Read",
+      "Grep",
+      "Glob",
+      "Bash(npm run lint)",
+      "Bash(npm run typecheck)",
+      "Bash(npm run test)",
+      "Bash(npm run audit)",
+      "Bash(npm run audit:test)",
+      "Bash(npm run build)",
+      "Bash(npm ci)",
+      "Bash(npm ls:*)",
+      "Bash(npx tsc --noEmit)",
+      "Bash(node scripts/run-tests.mjs)",
+      "Bash(node packages/audit-cli/dist/cli.js:*)",
+      "Bash(git status:*)",
+      "Bash(git diff:*)",
+      "Bash(git log:*)",
+      "Bash(git show:*)"
+    ],
+    "deny": [
+      "Read(./.env)",
+      "Read(./.env.*)",
+      "Read(**/.env)",
+      "Read(**/.env.*)",
+      "Bash(rm -rf:*)",
+      "Bash(rm -fr:*)",
+      "Bash(rm -r:*)",
+      "Bash(git reset --hard:*)",
+      "Bash(git clean -fd:*)",
+      "Bash(git clean -fdx:*)",
+      "Bash(git push --force:*)",
+      "Bash(git push -f:*)",
+      "Bash(git checkout --:*)",
+      "Bash(npm publish:*)",
+      "Bash(curl:* | sh)",
+      "Bash(curl:* | bash:*)",
+      "Bash(wget:* | sh)",
+      "Bash(del /s:*)",
+      "Bash(del /q:*)",
+      "Bash(del /f:*)",
+      "Bash(Remove-Item -Recurse:*)",
+      "Bash(Remove-Item -Force:*)",
+      "Bash(Invoke-Expression:*)",
+      "Bash(iex:*)",
+      "Bash(chmod 777:*)"
+    ]
+  }
+}

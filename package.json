@@ -1,0 +1,48 @@
+{
+  "name": "agentvault",
+  "version": "1.1.0",
+  "private": true,
+  "description": "Open-source Neo-Brutalist client portal for AI agencies, with an AI agent pack, a static audit CLI and a multi-tenant Supabase schema.",
+  "license": "MIT",
+  "author": "Abul Fazal Humaidi",
+  "homepage": "https://github.com/Humaidi1/Agent-Vault#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Humaidi1/Agent-Vault.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Humaidi1/Agent-Vault/issues"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit",
+    "audit:build": "tsc -p packages/audit-cli/tsconfig.json",
+    "audit:test:build": "tsc -p packages/audit-cli/tsconfig.test.json",
+    "audit": "npm run audit:build && node packages/audit-cli/dist/cli.js --root . --json reports/audit-report.json --html reports/audit-report.html",
+    "test": "npm run audit:build && npm run audit:test:build && node scripts/run-tests.mjs",
+    "audit:test": "npm run audit:build && npm run audit:test:build && node scripts/run-tests.mjs"
+  },
+  "dependencies": {
+    "lucide-react": "^1.96.0",
+    "next": "^16.5.3",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "recharts": "^3.11.3"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4.3.5",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "eslint": "^10.17.0",
+    "eslint-config-next": "^16.5.3",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^6.0.3"
+  }
+}

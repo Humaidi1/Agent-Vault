@@ -1,0 +1,55 @@
+@import "tailwindcss";
+
+/* ==========================================================================
+   AgentVault — global stylesheet entry
+   Tailwind v4 is imported here; every design token lives in tokens.css and is
+   mapped into Tailwind through `@theme inline`. Never add literal colors here.
+   ========================================================================== */
+
+@import "../styles/tokens.css";
+
+@layer base {
+  /* Global square-corner reset consumes the radius token outside tokens.css. */
+  *,
+  ::before,
+  ::after {
+    border-color: var(--av-ink);
+    border-radius: var(--av-radius);
+  }
+}
+
+/* Grid-paper canvas (light) / blueprint grid (dark). Lines only — never a color blend. */
+@utility av-grid-bg {
+  background-color: var(--av-bg);
+  background-image:
+    linear-gradient(to right, var(--av-ink-subtle) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--av-ink-subtle) 1px, transparent 1px);
+  background-size: var(--av-grid) var(--av-grid);
+}
+
+/* Ink/inverse blueprint panel behind the auth wordmark. Uses tokens only. */
+@utility av-blueprint {
+  background-color: var(--av-inverse);
+  background-image:
+    linear-gradient(to right, color-mix(in srgb, var(--av-bg) 15%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in srgb, var(--av-bg) 15%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in srgb, var(--av-bg) 15%, transparent) 1px, transparent 1px);
+  background-size: var(--av-grid) var(--av-grid);
+}
+
+@media print {
+  @page {
+    size: A4;
+    margin: 14mm;
+  }
+
+  html,
+  body {
+    background: var(--av-white) !important;
+  }
+
+  .av-grid-bg {
+    background-image: none !important;
+    background-color: var(--av-white) !important;
+  }
+}
