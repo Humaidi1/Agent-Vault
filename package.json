@@ -25,7 +25,8 @@
     "audit:build": "tsc -p packages/audit-cli/tsconfig.json",
     "audit:test:build": "tsc -p packages/audit-cli/tsconfig.test.json",
     "audit": "npm run audit:build && node packages/audit-cli/dist/cli.js --root . --json reports/audit-report.json --html reports/audit-report.html",
-    "test": "npm run audit:build && npm run audit:test:build && node scripts/run-tests.mjs",
+    "test": "npm run audit:test && npm run test:csv",
+    "test:csv": "tsc -p tsconfig.csv-test.json && node --test dist/csv-tests/tests/csv.test.js",
     "audit:test": "npm run audit:build && npm run audit:test:build && node scripts/run-tests.mjs"
   },
   "dependencies": {
